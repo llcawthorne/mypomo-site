@@ -1,0 +1,90 @@
+@import "tailwindcss" source(none);
+/* Source templates directly so the first build works before Hugo writes its stats. */
+@source "layouts";
+@source "content";
+@source "hugo_stats.json";
+
+@theme static {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --radius-panel: 1.125rem;
+  --radius-icon: 0.875rem;
+  --radius-phone: 2rem;
+
+  --color-coral: #e05a47;
+  --color-canvas: #f7f5f1;
+  --color-surface: #fffdf9;
+  --color-ink: #222322;
+  --color-muted: #595954;
+  --color-line: #d7d3ca;
+  --color-accent: #a93627;
+  --color-tint: #f0e5de;
+
+  --color-night-canvas: #191a1b;
+  --color-night-surface: #242526;
+  --color-night-ink: #f4f0e9;
+  --color-night-muted: #bfbab0;
+  --color-night-line: #484644;
+  --color-night-accent: #ff927f;
+  --color-night-tint: #302623;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-canvas: var(--color-night-canvas);
+      --color-surface: var(--color-night-surface);
+      --color-ink: var(--color-night-ink);
+      --color-muted: var(--color-night-muted);
+      --color-line: var(--color-night-line);
+      --color-accent: var(--color-night-accent);
+      --color-tint: var(--color-night-tint);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .prose-copy > * + * {
+    margin-block-start: 1rem;
+  }
+
+  .prose-copy > h2 {
+    margin-block-start: 2.25rem;
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .prose-copy > h3 {
+    margin-block-start: 1.5rem;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .prose-copy > h3 + p {
+    margin-block-start: 0.25rem;
+  }
+
+  .prose-copy a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  .prose-copy strong {
+    color: var(--color-ink);
+  }
+}

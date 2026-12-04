@@ -1,0 +1,80 @@
+{{ define "main" }}
+<section class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-12 pb-14 sm:px-10 sm:pt-18 lg:grid-cols-2 lg:gap-14 lg:pt-22 lg:pb-20" aria-labelledby="hero-title">
+  <div>
+    {{ with site.Params.appIcon }}
+    <img class="mb-7 size-14 rounded-icon" src="{{ . | relURL }}" alt="" width="56" height="56">
+    {{ else }}
+    <div class="mb-7 grid size-14 place-items-center rounded-icon border border-line bg-surface" aria-hidden="true">
+      <span class="size-7 rounded-full border-[3px] border-coral border-r-line"></span>
+    </div>
+    {{ end }}
+    <h1 id="hero-title" class="max-w-xl text-5xl leading-none font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+      Stay with the work.
+    </h1>
+    <p class="mt-5 max-w-md text-lg leading-relaxed text-pretty text-muted sm:text-xl">
+      A distraction-free Pomodoro timer for deep work, study, and reading on Mac, iPhone, and Apple Watch.
+    </p>
+    <div class="mt-7">
+      {{ with site.Params.appStoreURL }}
+      <a class="inline-flex items-center rounded-icon border border-ink bg-ink px-4 py-2.5 font-semibold text-canvas" href="{{ . }}">
+        {{ with site.Params.appStoreBadge }}
+        <img class="h-10 w-auto" src="{{ . | relURL }}" alt="Download on the App Store">
+        {{ else }}
+        Download on the App Store
+        {{ end }}
+      </a>
+      {{ else }}
+      <span class="inline-flex flex-col rounded-icon border border-line bg-surface px-4 py-2 text-xs text-muted">
+        Download link pending
+        <span class="text-base font-semibold text-ink">App Store</span>
+      </span>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="rounded-panel border border-line bg-tint p-6 sm:p-8">
+    {{ $screenshots := first 3 site.Params.screenshots }}
+    {{ if $screenshots }}
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      {{ range $screenshots }}
+      <img class="w-full max-w-52 rounded-panel border border-line" src="{{ .src | relURL }}" alt="{{ .alt }}" decoding="async">
+      {{ end }}
+    </div>
+    {{ else }}
+    <figure class="mx-auto max-w-56 text-center">
+      <div class="grid aspect-[9/17] place-content-center rounded-phone border-4 border-ink bg-surface px-4" aria-hidden="true">
+        <div class="mx-auto grid aspect-square w-40 place-content-center rounded-full border-4 border-coral border-r-line">
+          <span class="font-mono text-3xl font-semibold tracking-tight">25:00</span>
+          <span class="mt-1 text-sm text-muted">Reading</span>
+        </div>
+      </div>
+      <figcaption class="mt-3 text-sm text-muted">iPhone timer preview</figcaption>
+    </figure>
+    {{ end }}
+  </div>
+</section>
+
+<section class="border-y border-line bg-surface" aria-labelledby="features-title">
+  <div class="mx-auto max-w-6xl px-6 py-10 sm:px-10 sm:py-13">
+    <h2 id="features-title" class="text-3xl font-semibold tracking-tight">Make focus time yours</h2>
+    <div class="mt-6 grid grid-cols-1 gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="border-t border-line pt-4">
+        <h3 class="font-semibold">Keep going past zero</h3>
+        <p class="mt-2 leading-relaxed text-muted">Overrun counts up without a cap. Credit the whole session or just the time you planned.</p>
+      </div>
+      <div class="border-t border-line pt-4">
+        <h3 class="font-semibold">Choose your breaks</h3>
+        <p class="mt-2 leading-relaxed text-muted">Take every break, take only the long ones, or keep working with breaks turned off.</p>
+      </div>
+      <div class="border-t border-line pt-4">
+        <h3 class="font-semibold">Tag and track your time</h3>
+        <p class="mt-2 leading-relaxed text-muted">Set different focus lengths for work and reading, log offline sessions, and sync them to Apple Calendar if you choose.</p>
+      </div>
+      <div class="border-t border-line pt-4">
+        <h3 class="font-semibold">Pick up on any device</h3>
+        <p class="mt-2 leading-relaxed text-muted">Check the timer in your Mac menu bar, on your iPhone Lock Screen, or on your Apple Watch. Your sessions sync privately through iCloud.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,34 @@
+baseURL = 'https://mypomo.cawthorne.dev/'
+locale = 'en-US'
+title = 'MyPomo'
+disableKinds = ['taxonomy', 'term', 'rss']
+
+[params]
+  description = 'A fast, distraction-free Pomodoro timer for Mac, iPhone, and Apple Watch — with uncapped overrun, custom tags, calendar sync, and zero gimmicks.'
+  supportEmail = 'mypomo@cawthorne.dev'
+  appStoreURL = ''
+  appStoreBadge = ''
+  appIcon = ''
+  # Add up to three entries with paths relative to static/ and descriptive alt text.
+  screenshots = []
+
+[build]
+  [build.buildStats]
+    enable = true
+
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+
+  [[module.mounts]]
+    source = 'hugo_stats.json'
+    target = 'assets/notwatching/hugo_stats.json'
+    disableWatch = true
+
+[security.exec]
+  allow = ['^node$', '^tailwindcss$']

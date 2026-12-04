@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} | Focus &amp; Pomodoro Timer{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{- with site.Params.appIcon }}
+  <link rel="icon" href="{{ . | relURL }}">
+  {{- end }}
+  {{ partial "css.html" . }}
+</head>
+<body class="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
+  <a class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-surface focus:p-3" href="#main">
+    Skip to content
+  </a>
+
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
+      <a class="flex items-center gap-2.5 text-lg font-semibold tracking-tight" href="{{ site.Home.RelPermalink }}">
+        <span class="h-2 w-2 rounded-full bg-coral" aria-hidden="true"></span>
+        {{ site.Title }}
+      </a>
+      {{ with site.GetPage "/support" }}
+      <a class="text-sm text-muted hover:text-ink" href="{{ .RelPermalink }}">Support</a>
+      {{ end }}
+    </div>
+  </header>
+
+  <main id="main" class="flex-1">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-6 text-sm text-muted sm:px-10">
+      <span>{{ site.Title }}</span>
+      <nav aria-label="Footer" class="flex flex-wrap gap-5">
+        {{ with site.GetPage "/privacy" }}
+        <a class="underline-offset-4 hover:underline" href="{{ .RelPermalink }}">Privacy</a>
+        {{ end }}
+        {{ with site.GetPage "/support" }}
+        <a class="underline-offset-4 hover:underline" href="{{ .RelPermalink }}">Support</a>
+        {{ else }}
+        <a class="underline-offset-4 hover:underline" href="mailto:{{ site.Params.supportEmail }}">Support</a>
+        {{ end }}
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
