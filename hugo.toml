@@ -8,7 +8,7 @@ disableKinds = ['taxonomy', 'term', 'rss']
   supportEmail = 'mypomo@cawthorne.dev'
   appStoreURL = ''
   appStoreBadge = ''
-  appIcon = ''
+  appIcon = 'images/mypomo-icon.png'
   # Add up to three entries with paths relative to static/ and descriptive alt text.
   screenshots = []
 
