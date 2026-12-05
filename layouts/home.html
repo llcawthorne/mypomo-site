@@ -2,7 +2,7 @@
 <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-12 pb-14 sm:px-10 sm:pt-18 lg:grid-cols-2 lg:gap-14 lg:pt-22 lg:pb-20" aria-labelledby="hero-title">
   <div>
     {{ with site.Params.appIcon }}
-    <img class="mb-7 size-14 rounded-icon" src="{{ . | relURL }}" alt="" width="56" height="56">
+    <img class="mb-7 size-14 rounded-icon ring-1 ring-line" src="{{ . | relURL }}" alt="" width="56" height="56" decoding="async">
     {{ else }}
     <div class="mb-7 grid size-14 place-items-center rounded-icon border border-line bg-surface" aria-hidden="true">
       <span class="size-7 rounded-full border-[3px] border-coral border-r-line"></span>
@@ -16,7 +16,7 @@
     </p>
     <div class="mt-7">
       {{ with site.Params.appStoreURL }}
-      <a class="inline-flex items-center rounded-icon border border-ink bg-ink px-4 py-2.5 font-semibold text-canvas" href="{{ . }}">
+      <a class="inline-flex items-center rounded-icon border border-ink bg-ink px-4 py-2.5 font-semibold text-canvas transition-opacity hover:opacity-90" href="{{ . }}" rel="noopener noreferrer">
         {{ with site.Params.appStoreBadge }}
         <img class="h-10 w-auto" src="{{ . | relURL }}" alt="Download on the App Store">
         {{ else }}
@@ -25,7 +25,7 @@
       </a>
       {{ else }}
       <span class="inline-flex flex-col rounded-icon border border-line bg-surface px-4 py-2 text-xs text-muted">
-        Download link pending
+        Coming soon
         <span class="text-base font-semibold text-ink">App Store</span>
       </span>
       {{ end }}
@@ -37,14 +37,15 @@
     {{ if $screenshots }}
     <div class="flex flex-wrap items-center justify-center gap-4">
       {{ range $screenshots }}
-      <img class="w-full max-w-52 rounded-panel border border-line" src="{{ .src | relURL }}" alt="{{ .alt }}" decoding="async">
+      <img class="w-full max-w-52 rounded-panel border border-line shadow-sm" src="{{ .src | relURL }}" alt="{{ .alt }}" decoding="async">
       {{ end }}
     </div>
     {{ else }}
     <figure class="mx-auto max-w-56 text-center">
-      <div class="grid aspect-[9/17] place-content-center rounded-phone border-4 border-ink bg-surface px-4" aria-hidden="true">
+      <div class="relative grid aspect-[9/17] place-content-center rounded-phone border-4 border-ink bg-surface px-4 shadow-sm" aria-hidden="true">
+        <span class="absolute top-3 left-1/2 h-2 w-12 -translate-x-1/2 rounded-full bg-ink/15"></span>
         <div class="mx-auto grid aspect-square w-40 place-content-center rounded-full border-4 border-coral border-r-line">
-          <span class="font-mono text-3xl font-semibold tracking-tight">25:00</span>
+          <span class="font-mono text-3xl font-semibold tracking-tight tabular-nums">25:00</span>
           <span class="mt-1 text-sm text-muted">Reading</span>
         </div>
       </div>

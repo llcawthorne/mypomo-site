@@ -2,13 +2,16 @@ baseURL = 'https://mypomo.cawthorne.dev/'
 locale = 'en-US'
 title = 'MyPomo'
 disableKinds = ['taxonomy', 'term', 'rss']
+enableRobotsTXT = true
 
 [params]
-  description = 'A fast, distraction-free Pomodoro timer for Mac, iPhone, and Apple Watch — with uncapped overrun, custom tags, calendar sync, and zero gimmicks.'
+  description = 'A fast, distraction-free Pomodoro timer for Mac, iPhone, and Apple Watch with uncapped overrun, custom focus tags, Apple Calendar sync, and iCloud sync.'
   supportEmail = 'mypomo@cawthorne.dev'
   appStoreURL = ''
   appStoreBadge = ''
   appIcon = 'images/mypomo-icon.png'
+  # Optional 1200x630 social preview image relative to static/ (falls back to appIcon).
+  ogImage = ''
   # Add up to three entries with paths relative to static/ and descriptive alt text.
   screenshots = []
 
